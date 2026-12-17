@@ -1,6 +1,6 @@
 
  interface.h : MODULE 3 - INTERFACE (avec main.c)
-Responsable : <PRENOM NOM>
+Responsable : <Lara SABINE>
 
  Contrat du module : tout ce qui parle à l'utilisateur (affichage, saisies),
  le code propriétaire, le déroulé d'une vente et la boucle principale.
