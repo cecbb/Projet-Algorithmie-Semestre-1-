@@ -77,7 +77,7 @@ Chaque version est étiquetée (tag) sur GitHub, avec une Release et une note da
 
 ## Utilisation de l'IA
 
-Les IA que nous avons utilisées sont Claude et Copilot. Elles nous ont aidées à préparer et à comprendre le README et les fichiers `.h/.c`.
+Les IA que nous avons utilisées sont Claude et Copilot. Elles nous ont aidées a installer VS code et github /.c`.
 
 ## Structure du dépôt
 
