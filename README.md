@@ -73,7 +73,7 @@ Chaque version est étiquetée (tag) sur GitHub, avec une Release et une note da
 | 28-30/12 | Cahier des charges complet, tag `v1.0`, réunion 2 | 30/12 | |
 | 31/12-02/01 | Évolutions après v1.0, rapport, diaporama, réunion 3 | 02/01 | |
 | 03/01 | Rendu final : dernière version étiquetée, archive du code, rapport, diaporama | 03/01 à 23h59 | |
-| 04/01 | Soutenance | Date à confirmer | <à compléter> |
+| 04/01 | Soutenance | Date à confirmer | |
 
 ## Utilisation de l'IA
 
