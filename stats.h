@@ -11,7 +11,7 @@ Exemple : ventes[2][0] = 5  signifie  "le jour n°2, on a vendu
 #ifndef STATS_H
 #define STATS_H
 
-#include "boissons.h"   /* on a besoin de NB_BOISSONS et de Boisson */
+#include "boisson.h"   /* on a besoin de NB_BOISSONS et de Boisson */
 
 #define NB_JOURS 7      /* une semaine */
 
