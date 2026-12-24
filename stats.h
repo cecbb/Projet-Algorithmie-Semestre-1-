@@ -47,4 +47,8 @@ void stats_afficher_bilan_jour(const Stats *s, const Boisson catalogue[NB_BOISSO
 /* Affiche le bilan de la semaine : le tableau jours x boissons + recette. */
 void stats_afficher_bilan_semaine(const Stats *s, const Boisson catalogue[NB_BOISSONS]);
 
+/* Renvoie l'indice de la boisson la plus vendue sur la semaine,
+ ou -1 si aucune vente. En cas d'égalité, la première gagne. */
+int stats_boisson_la_plus_vendue(const Stats *s);
+
 #endif /* STATS_H */
