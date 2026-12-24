@@ -28,7 +28,7 @@ MENU PROPRIETAIRE :
 #define INTERFACE_H
  
 #include "caisse.h"
-#include "boissons.h"
+#include "boisson.h"
 #include "stats.h"
  
 /* ---------- Saisies controlees ---------- */
