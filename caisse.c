@@ -34,8 +34,10 @@ void initCaisse(Caisse *caisse)
 {
     int i;
 
-    for (i = 0; i < NB_PIECES; i++) {
+    for (i = 0; i < NB_PIECES; i++) 
+    {
         caisse->pieces[i] = 0;
+        caisse->paiement[i] = 0; // Initialise les quantités de pièces insérées à 0.
     }
 }
 
@@ -51,6 +53,7 @@ int encaisser(Caisse *caisse, int montant)
         if (montant == valeurs[i])
         {
             caisse->pieces[i]++;
+            caisse->paiement[i]++; // Enregistre la pièce insérée pour le paiement.
             return 1; // Pièce acceptée
         }
     }
@@ -98,3 +101,26 @@ void afficherCaisse(const Caisse *caisse)
     printf("Total : %d centimes\n", total);
 }
 
+
+void rembourser(Caisse *caisse, int montant)
+{
+    int i;
+    (void)montant;
+
+    for (i = 0; i < NB_PIECES; i++)
+    {
+        caisse->pieces[i] -= caisse->paiement[i]; // Retirer les pièces insérées pour le paiement
+        caisse->paiement[i] = 0; // Réinitialiser les quantités de pièces insérées pour le paiement
+    }
+}
+
+
+void validerPaiement(Caisse *caisse)
+{
+    int i;
+
+    for (i = 0; i < NB_PIECES; i++)
+    {
+        caisse->paiement[i] = 0; // Réinitialiser les quantités de pièces insérées pour le paiement après validation
+    }
+}

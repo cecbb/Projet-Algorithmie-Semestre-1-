@@ -5,6 +5,7 @@
 
 typedef struct {
     int pieces[NB_PIECES];
+    int paiement[NB_PIECES]; // Quantités de pièces insérées par le client pour le paiement
 } Caisse;
 
 void initCaisse(Caisse *caisse);
@@ -27,5 +28,8 @@ void rembourser(Caisse *caisse, int montant);
 void afficherCaisse(const Caisse *caisse);
 // Affiche les quantités de chaque type de pièce présentes dans la caisse.
 // Calcule et afficge également le montant total en centimes.
+
+void validerPaiement(Caisse *caisse);
+// Valide le paiement du client en transférant les pièces insérées dans la caisse.
 
 #endif // CAISSE_H
