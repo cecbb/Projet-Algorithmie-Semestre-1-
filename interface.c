@@ -318,8 +318,7 @@ void interface_vente(Caisse *c,
                      Boisson catalogue[NB_BOISSONS],
                      Stats *s, int indice)
 {
-    /* Sauvegarder l'etat de la caisse avant la vente */
-Caisse caisse_avant_vente = *c;
+
        
     /* Valeurs des pieces acceptees en centimes */
 int valeurs[NB_PIECES] = {200, 100, 50, 20, 10, 5};
