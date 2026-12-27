@@ -1,4 +1,4 @@
-# Fiche module 1 : Boissons
+# Fiche module  : Boissons
 
 **Responsable : Celia Bonucci**  
 **Fichiers : boisson.h, boisson.c**
