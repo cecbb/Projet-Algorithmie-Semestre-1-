@@ -133,7 +133,7 @@ int interface_verifier_code(int code_attendu)
 }
 /* Affiche le menu principal du distributeur */
 void interface_afficher_menu_principal(
-    const Boisson catalogue[NB_BOISSONS])
+     Boisson catalogue[NB_BOISSONS])
 {
     int i;
 
