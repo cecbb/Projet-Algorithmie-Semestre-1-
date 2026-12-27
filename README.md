@@ -68,8 +68,8 @@ Chaque version est étiquetée (tag) sur GitHub, avec une Release et une note da
 |---|---|---|---|
 | 16/12 | Équipe et responsable des envois déclarés | 16/12 à 23h59 | Fait |
 | 17-18/12 | Jalon 1 : dépôt, README, 4 fichiers `.h`, issues, adresse du dépôt déposée | 18/12 à 23h59 | Fait |
-| 19-26/12 | Chaque module codé sur sa branche, pull requests, tag `v0.1`, réunion 1 | 26/12 |  |
-| 27/12 | Jalon 2 : version étiquetée qui compile et fait une vente complète | 27/12 à 23h59 |  |
+| 19-26/12 | Chaque module codé sur sa branche, pull requests, tag `v0.1`, réunion 1 | 26/12 | Fait |
+| 27/12 | Jalon 2 : version étiquetée qui compile et fait une vente complète | 27/12 à 23h59 | Fait |
 | 28-30/12 | Cahier des charges complet, tag `v1.0`, réunion 2 | 30/12 | |
 | 31/12-02/01 | Évolutions après v1.0, rapport, diaporama, réunion 3 | 02/01 | |
 | 03/01 | Rendu final : dernière version étiquetée, archive du code, rapport, diaporama | 03/01 à 23h59 | |
