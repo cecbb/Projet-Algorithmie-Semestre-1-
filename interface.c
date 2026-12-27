@@ -320,13 +320,13 @@ void interface_vente(Caisse *c,
 {
     /* Sauvegarder l'etat de la caisse avant la vente */
 Caisse caisse_avant_vente = *c;
-        /* Memorise les pieces inserees pendant cette vente */
-    int pieces_inserees[NB_PIECES] = {0};
+       
     /* Valeurs des pieces acceptees en centimes */
 int valeurs[NB_PIECES] = {200, 100, 50, 20, 10, 5};
 /* Variables pour gerer le paiement */
 int montant_paye = 0;
 int prix;
+int monnaie;
 int piece;
 int i;
 
@@ -368,8 +368,8 @@ if (piece == 0)
 {
     printf("\nVente annulee.\n");
 
-    /* Retablir la caisse dans son etat initial */
-*c = caisse_avant_vente;
+    /* Rembourser les pieces inserees par le client */
+rembourser(c, montant_paye);
     printf("Montant rembourse : %.2f euros\n",
            montant_paye / 100.0);
 
@@ -394,23 +394,34 @@ if (piece == 0)
     /* Enregistrer la piece dans la caisse */
     if (encaisser(c, piece))
     {
-        pieces_inserees[i]++;
+
         montant_paye += piece;
 
         printf("Piece acceptee !\n");
     }
 }
 /* Calculer la monnaie a rendre */
-int monnaie = montant_paye - prix;
+ monnaie = montant_paye - prix;
+
+/* Verifier une derniere fois la disponibilite */
+if (!boissons_disponible(catalogue, indice))
+{
+    printf("\nBoisson devenue indisponible.\n");
+    rembourser(c, montant_paye);
+    return;
+}
+/* Tester le rendu sans modifier la vraie caisse */
+Caisse caisse_test = *c;
 
 /* Verifier si la caisse peut rendre la monnaie */
-if (!rendreMonnaie(c, monnaie))
+if (!rendreMonnaie(&caisse_test, monnaie))
 {
     printf("\nImpossible de rendre la monnaie.\n");
     printf("Vente annulee.\n");
 
-   /* Retablir la caisse dans son etat initial */
-*c = caisse_avant_vente;
+   /* Rembourser les pieces inserees par le client */
+rembourser(c, montant_paye);
+
 
     printf("Montant rembourse : %.2f euros\n",
            montant_paye / 100.0);
@@ -418,14 +429,18 @@ if (!rendreMonnaie(c, monnaie))
     return;
 }
 
-printf("\nPaiement accepte !\n");
-printf("Monnaie rendue : %.2f euros\n",
-       monnaie / 100.0);
+
 /* Distribuer la boisson */
 if (boissons_servir(catalogue, indice))
 {
+    /* Appliquer le rendu de monnaie a la caisse */
+*c = caisse_test;
+    printf("\nPaiement accepte !\n");
+     printf("Monnaie rendue : %.2f euros\n",
+           monnaie / 100.0);
     printf("\nBoisson distribuee avec succes !\n");
-
+    /* Valider definitivement le paiement */
+    validerPaiement(c);
     /* Enregistrer la vente dans les statistiques */
     if (stats_enregistrer_vente(s, indice))
     {
@@ -440,8 +455,8 @@ else
 {
     printf("\nErreur : impossible de distribuer la boisson.\n");
 
-    /* Retablir la caisse avant la vente */
-    *c = caisse_avant_vente;
+    /* Rembourser les pieces inserees */
+    rembourser(c, montant_paye);
 
     printf("Vente annulee.\n");
     printf("Montant rembourse : %.2f euros\n",
