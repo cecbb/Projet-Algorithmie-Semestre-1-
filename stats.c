@@ -87,3 +87,22 @@ void stats_afficher_bilan_semaine(const Stats *s, const Boisson catalogue[NB_BOI
     }
     printf("Recette de la semaine : %d,%02d euros\n", recette / 100, recette % 100);
 }
+int stats_boisson_la_plus_vendue(const Stats *s)
+{
+    int j, b;
+    int total;
+    int max = 0;
+    int meilleure = -1;
+
+    for (b = 0; b < NB_BOISSONS; b++) {
+        total = 0;
+        for (j = 0; j < NB_JOURS; j++) {
+            total += s->ventes[j][b];
+        }
+        if (total > max) {
+            max = total;
+            meilleure = b;
+        }
+    }
+    return meilleure;
+}
