@@ -88,7 +88,7 @@ Les IA que nous avons utilisées sont Claude et Copilot. Elles nous ont aidées 
 ├── Makefile
 ├── main.c
 ├── caisse.h / caisse.c
-├── boissons.h / boissons.c
+├── boisson.h / boisson.c
 ├── interface.h / interface.c
 ├── stats.h / stats.c
 └── docs/          (planning, comptes rendus de réunion, fiches modules)
