@@ -3,48 +3,56 @@
 #include <limits.h>
 #include "boisson.h"
 
-/* MODULE 2 : BOISSONS
-   Responsable : Celia BONUCCI
+/*
+ MODULE 2 : BOISSONS
+ Responsable : Celia BONUCCI
 
-   Ce module permet de :
-   - Initialiser les boissons
-   - Afficher le menu
-   - Verifier la disponibilite
-   - Connaitre le prix
-   - Servir une boisson
-   - Approvisionner les stocks
-   - Afficher les stocks
+ Ce module permet de :
+ - Initialiser les boissons
+ - Afficher le menu
+ - Verifier la disponibilite
+ - Connaitre le prix
+ - Servir une boisson
+ - Approvisionner les stocks
+ - Afficher les stocks
+ - Signaler les ruptures de stock
+ - Faciliter l'ajout de nouvelles boissons
 */
+
+/* Seuil a partir duquel une alerte est affichee */
+#define SEUIL_ALERTE 3
+
+/* Capacite maximale du stock pour chaque boisson */
+#define STOCK_MAX 50
 
 
 /* FONCTION 1 : Initialisation des boissons */
 
 void boissons_init(Boisson catalogue[])
 {
-    /* Boisson 1 : Cappuccino */
-    strcpy(catalogue[0].nom, "Cappuccino");
-    catalogue[0].prix = 80;
-    catalogue[0].stock = 0;
+    /*
+     Les noms et les prix sont regroupes dans
+     des tableaux pour faciliter les modifications.
+    */
 
-    /* Boisson 2 : Expresso */
-    strcpy(catalogue[1].nom, "Expresso");
-    catalogue[1].prix = 70;
-    catalogue[1].stock = 0;
+    const char *noms[NB_BOISSONS] = {
+        "Cappuccino",
+        "Expresso",
+        "Chocolat",
+        "The citron",
+        "Potage"
+    };
 
-    /* Boisson 3 : Chocolat */
-    strcpy(catalogue[2].nom, "Chocolat");
-    catalogue[2].prix = 120;
-    catalogue[2].stock = 0;
+    const int prix[NB_BOISSONS] = {
+        80, 70, 120, 110, 180
+    };
 
-    /* Boisson 4 : The citron */
-    strcpy(catalogue[3].nom, "Thé citron");
-    catalogue[3].prix = 110;
-    catalogue[3].stock = 0;
-
-    /* Boisson 5 : Potage */
-    strcpy(catalogue[4].nom, "Potage");
-    catalogue[4].prix = 180;
-    catalogue[4].stock = 0;
+    for (int i = 0; i < NB_BOISSONS; i++)
+    {
+        strcpy(catalogue[i].nom, noms[i]);
+        catalogue[i].prix = prix[i];
+        catalogue[i].stock = 0;
+    }
 }
 
 
@@ -52,19 +60,25 @@ void boissons_init(Boisson catalogue[])
 
 void boissons_afficher_menu(Boisson catalogue[])
 {
-    int i;
-
     printf("\n===== MENU DES BOISSONS =====\n");
 
-    for (i = 0; i < NB_BOISSONS; i++)
+    for (int i = 0; i < NB_BOISSONS; i++)
     {
-        if (catalogue[i].stock > 0)
+        printf("%d. %s - %d centimes",
+               i + 1,
+               catalogue[i].nom,
+               catalogue[i].prix);
+
+        if (catalogue[i].stock == 0)
         {
-            printf("%d. %s - %d centimes\n",
-                   i + 1,
-                   catalogue[i].nom,
-                   catalogue[i].prix);
+            printf(" [RUPTURE DE STOCK]");
         }
+        else if (catalogue[i].stock <= SEUIL_ALERTE)
+        {
+            printf(" [STOCK FAIBLE]");
+        }
+
+        printf("\n");
     }
 }
 
@@ -73,7 +87,7 @@ void boissons_afficher_menu(Boisson catalogue[])
 
 int boissons_disponible(Boisson catalogue[], int indice)
 {
-    /* Verifie si l'indice existe */
+    /* Verifie si l'indice est valide */
     if (indice < 0 || indice >= NB_BOISSONS)
     {
         return 0;
@@ -93,13 +107,11 @@ int boissons_disponible(Boisson catalogue[], int indice)
 
 int boissons_prix(Boisson catalogue[], int indice)
 {
-    /* Verifie si l'indice est valide */
     if (indice < 0 || indice >= NB_BOISSONS)
     {
         return -1;
     }
 
-    /* Renvoie le prix en centimes */
     return catalogue[indice].prix;
 }
 
@@ -108,14 +120,38 @@ int boissons_prix(Boisson catalogue[], int indice)
 
 int boissons_servir(Boisson catalogue[], int indice)
 {
-    /* Verifie si la boisson est disponible */
-    if (boissons_disponible(catalogue, indice) == 0)
+    /* Verifie si l'indice est valide */
+    if (indice < 0 || indice >= NB_BOISSONS)
     {
         return 0;
     }
 
-    /* Retire une boisson du stock */
+    /* Verifie si la boisson est disponible */
+    if (boissons_disponible(catalogue, indice) == 0)
+    {
+        printf("ALERTE : %s est en rupture de stock !\n",
+               catalogue[indice].nom);
+
+        return 0;
+    }
+
+    /* Retire une unite du stock */
     catalogue[indice].stock--;
+
+    /* Alerte lorsque le stock devient nul */
+    if (catalogue[indice].stock == 0)
+    {
+        printf("ALERTE : Rupture de stock pour %s !\n",
+               catalogue[indice].nom);
+    }
+
+    /* Alerte lorsque le stock devient faible */
+    else if (catalogue[indice].stock <= SEUIL_ALERTE)
+    {
+        printf("ATTENTION : Stock faible pour %s (%d restants)\n",
+               catalogue[indice].nom,
+               catalogue[indice].stock);
+    }
 
     return 1;
 }
@@ -132,20 +168,39 @@ int boissons_approvisionner(Boisson catalogue[],
         return 0;
     }
 
-    /* Verifie si la quantite est positive */
+    /* Refuse les quantites negatives ou nulles */
     if (quantite <= 0)
+    {
+        printf("Erreur : quantite invalide.\n");
+        return 0;
+    }
+
+    /* Verifie que le stock actuel est coherent */
+    if (catalogue[indice].stock < 0 ||
+        catalogue[indice].stock > STOCK_MAX)
     {
         return 0;
     }
 
-    /* Evite de depasser la capacite d'un entier */
-    if (quantite > INT_MAX - catalogue[indice].stock)
+    /* Verifie que la capacite maximale n'est pas depassee */
+    if (quantite > STOCK_MAX - catalogue[indice].stock)
     {
+        printf("Erreur : capacite maximale depassee.\n");
+
+        printf("Vous pouvez ajouter au maximum %d boissons.\n",
+               STOCK_MAX - catalogue[indice].stock);
+
         return 0;
     }
 
     /* Ajoute les boissons au stock */
     catalogue[indice].stock += quantite;
+
+    printf("Reapprovisionnement effectue : %s\n",
+           catalogue[indice].nom);
+
+    printf("Nouveau stock : %d\n",
+           catalogue[indice].stock);
 
     return 1;
 }
@@ -155,15 +210,24 @@ int boissons_approvisionner(Boisson catalogue[],
 
 void boissons_afficher_stocks(Boisson catalogue[])
 {
-    int i;
-
     printf("\n===== STOCKS DES BOISSONS =====\n");
 
-    for (i = 0; i < NB_BOISSONS; i++)
+    for (int i = 0; i < NB_BOISSONS; i++)
     {
-        printf("%d. %s : %d en stock\n",
+        printf("%d. %s : %d en stock",
                i + 1,
                catalogue[i].nom,
                catalogue[i].stock);
+
+        if (catalogue[i].stock == 0)
+        {
+            printf(" [RUPTURE]");
+        }
+        else if (catalogue[i].stock <= SEUIL_ALERTE)
+        {
+            printf(" [A REAPPROVISIONNER]");
+        }
+
+        printf("\n");
     }
 }
