@@ -196,11 +196,12 @@ int interface_menu_proprietaire(Caisse *c,
        printf("2. Cloturer la journee\n");
        printf("3. Arreter la machine\n");
        printf("4. Consulter le bilan de la semaine\n");
+       printf("5. Boisson la plus vendue\n");
        printf("0. Retour au menu principal\n");
 
 
         choix = interface_saisir_entier(
-            "Votre choix : ", 0, 4);
+            "Votre choix : ", 0, 5);
 
         switch (choix)
         {
@@ -251,6 +252,18 @@ int interface_menu_proprietaire(Caisse *c,
                 stats_afficher_bilan_semaine(s, catalogue);
 
                 break;
+                case 5:
+    indice = stats_boisson_la_plus_vendue(s);
+    if (indice >= 0)
+    {
+        printf("\nBoisson la plus vendue : %s\n",
+               catalogue[indice].nom);
+    }
+    else
+    {
+        printf("\nAucune vente enregistree.\n");
+    }
+    break;
             case 0:
                 printf("\nRetour au menu principal.\n");
                 break;
@@ -316,7 +329,7 @@ void interface_boucle_principale(void)
 /* Gere une vente de boisson */
 void interface_vente(Caisse *c,
                      Boisson catalogue[NB_BOISSONS],
-                     Stats *s, int indice)
+                     Stats *s, int indice) 
 {
 
        
