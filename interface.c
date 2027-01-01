@@ -93,7 +93,7 @@ void interface_saisir_stock(Boisson catalogue[NB_BOISSONS])
         printf("\nBoisson : %s\n", catalogue[i].nom);
 
         catalogue[i].stock = interface_saisir_entier(
-            "Quantite initiale : ", 0, 1000);
+            "Quantite initiale (0 a 50) : ", 0, 50);
     }
 }
 
@@ -133,32 +133,50 @@ int interface_verifier_code(int code_attendu)
 }
 /* Affiche le menu principal du distributeur */
 void interface_afficher_menu_principal(
-     Boisson catalogue[NB_BOISSONS])
+    Boisson catalogue[NB_BOISSONS])
 {
     int i;
 
-    printf("\n===== DISTRIBUTEUR DE BOISSONS =====\n");
+    printf("\n");
+    printf("===============================================\n");
+    printf("          DISTRIBUTEUR DE BOISSONS             \n");
+    printf("===============================================\n");
+
+    printf("\n");
+    printf("--------------- NOS BOISSONS ------------------\n");
 
     for (i = 0; i < NB_BOISSONS; i++)
     {
-        printf("%d. %s - %.2f euros",
+        printf("%d. %-18s %6.2f euros",
                i + 1,
                catalogue[i].nom,
                catalogue[i].prix / 100.0);
 
-        if (catalogue[i].stock > 0)
-        {
-            printf(" (Disponible)\n");
-        }
-        else
-        {
-            printf(" (Rupture de stock)\n");
-        }
+       if (catalogue[i].stock == 0)
+{
+    printf("  [EPUISEE]\n");
+}
+else if (catalogue[i].stock <= 3)
+{
+    printf("  [STOCK FAIBLE : %d restants]\n",
+           catalogue[i].stock);
+}
+else
+{
+    printf("  [Disponible]\n");
+}
     }
 
-    printf("\n8. Etat de la caisse\n");
+    printf("-----------------------------------------------\n");
+
+    printf("\n");
+    printf("--------------- AUTRES OPTIONS ----------------\n");
+    printf("8. Etat de la caisse\n");
     printf("9. Menu proprietaire\n");
+
+    printf("===============================================\n");
 }
+
 /* Demande le choix du client */
 static int interface_choisir_menu(void)
 {
@@ -191,14 +209,24 @@ int interface_menu_proprietaire(Caisse *c,
 
     do
     {
-        printf("\n===== MENU PROPRIETAIRE =====\n");
-       printf("1. Approvisionner les boissons\n");
-       printf("2. Cloturer la journee\n");
-       printf("3. Arreter la machine\n");
-       printf("4. Consulter le bilan de la semaine\n");
-       printf("5. Boisson la plus vendue\n");
-       printf("0. Retour au menu principal\n");
+       printf("\n");
+printf("===============================================\n");
+printf("               MENU PROPRIETAIRE               \n");
+printf("===============================================\n");
 
+printf("\n--------------- GESTION -----------------------\n");
+printf("1. Approvisionner les boissons\n");
+printf("2. Cloturer la journee\n");
+printf("3. Arreter la machine\n");
+
+printf("\n------------- STATISTIQUES --------------------\n");
+printf("4. Consulter le bilan de la semaine\n");
+printf("5. Boisson la plus vendue\n");
+
+printf("\n--------------- NAVIGATION --------------------\n");
+printf("0. Retour au menu principal\n");
+
+printf("===============================================\n");
 
         choix = interface_saisir_entier(
             "Votre choix : ", 0, 5);
@@ -217,15 +245,11 @@ int interface_menu_proprietaire(Caisse *c,
                 quantite = interface_saisir_entier(
                     "Quantite a ajouter : ", 1, 1000);
 
-                if (boissons_approvisionner(
-                        catalogue, indice - 1, quantite))
-                {
-                    printf("Stock mis a jour !\n");
-                }
-                else
-                {
-                    printf("Erreur d'approvisionnement.\n");
-                }
+                if (!boissons_approvisionner(
+        catalogue, indice - 1, quantite))
+{
+    printf("Approvisionnement non effectue.\n");
+}
                 break;
 
             case 2:
@@ -350,7 +374,10 @@ int i;
     }
 
     /* Afficher la boisson choisie */
-    printf("\n===== ACHAT D'UNE BOISSON =====\n");
+   printf("\n");
+printf("===============================================\n");
+printf("                ACHAT D'UNE BOISSON            \n");
+printf("===============================================\n");
 
     printf("Boisson choisie : %s\n",
            catalogue[indice].nom);
@@ -363,11 +390,17 @@ prix = boissons_prix(catalogue, indice);
    /* Saisie des pieces pendant la vente */
 while (montant_paye < prix)
 {
-    printf("\nMontant paye : %.2f euros\n",
-           montant_paye / 100.0);
+    printf("\n-----------------------------------------------\n");
+printf("                  PAIEMENT                     \n");
+printf("-----------------------------------------------\n");
 
-    printf("Reste a payer : %.2f euros\n",
-           (prix - montant_paye) / 100.0);
+printf("Montant deja paye : %6.2f euros\n",
+       montant_paye / 100.0);
+
+printf("Reste a payer     : %6.2f euros\n",
+       (prix - montant_paye) / 100.0);
+
+printf("-----------------------------------------------\n");
 
     printf("\nPieces acceptees : 200, 100, 50, 20, 10, 5 centimes\n");
     printf("Entrez 0 pour annuler la vente.\n");
