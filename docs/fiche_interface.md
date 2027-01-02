@@ -34,5 +34,26 @@ Sécurisation des saisies clavier : gestion des lignes trop longues, des espaces
 Cohérence de la vente et du remboursement : annuler proprement et rembourser le client sans fausser l'état de la caisse ni enregistrer une vente ratée.
 Coordination avec les autres modules : aligner les appels et les valeurs de retour de caisse, boisson et stats.
 
-## Évolution prévue
-Limiter les tentatives du code propriétaire et ajouter la modification du code ou le réapprovisionnement de la caisse dans le menu propriétaire.
+## Améliorations apportées
+
+### 1. Affichage
+
+Ajout bordures, meilleure présentation des boissons et alignement des prix
+Organisation des différentes fonctionnalités en trois catégories: gestion, statistiques, navigation
+Ajout encadrement pour mieux identifier les étapes de l'achat
+Amélioration de la présentation du montant déjà payé et du montant restant à payer
+
+### 2. Adaptation au module Boissons
+
+Modification fonction interface_saisir_stock() pour limiter la saisie à 50 boissons maximum par type, au lieu de 1000
+Modification menu principal pour afficher DISPONIBLE lorqu'il reste plus de 3 boissons, STOCK FAIBLE lorsqu'il reste entre 1 et 3 boissons, EPUISEE lorsque le stock est égal à 0
+Suppression de la confirmation de réapprovisionnement
+
+### 3. Intégration d'une nouvelle fonctionnalité statistique (évolution menu propriétaire)
+
+Ajout d'une cinquième option dans le menu propriétaire: "Boisson la plus vendue"
+Modification de la saisie pour accepter les choix de 0 à 5
+Ajout d'un case 5 dans le switch du menu propriétaire
+Utilisation de la fonction stats_boisson_la_plus_vendue(s) créée par Louna
+Affichage du nom de la boisson la plus vendue
+Affichage d'un message lorsqu'aucune vente n'a encore été enregistrée
